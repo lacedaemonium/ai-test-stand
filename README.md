@@ -24,7 +24,17 @@
 
 ## Развертывание стенда
 
-Применение манифестов манифестов по очереди:
+Сборка тестового стенда проходила на Minikube. 
+
+Для деплоя сервисов должны быть подготовлены (собраны) кастомные Docker-имаджи, о которых речь шла выше. 
+В нашем случае (minikube) это команды:
+```bash
+eval $(minikube docker-env)
+docker build -t local-litellm:latest ./litellm-src
+docker build -t local-openwebui:latest ./open-webui-src
+```
+
+После создания образов применяем манифесты по очереди:
 ```bash
 kubectl apply -f k8s/1-ollama.yaml
 kubectl apply -f k8s/2-litellm.yaml
